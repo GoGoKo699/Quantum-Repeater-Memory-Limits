@@ -232,7 +232,7 @@ Some illustrative coefficients are:
 | 0.8 | 0.042745 | 0.379266 |
 | 0.9 | 0.016883 | 0.183887 |
 
-The region between these sufficient conditions is unresolved. At $`p=1/2`$, for example, the arguments do not decide the optimal scaling for coefficients between approximately $`0.1948`$ and $`1.2137`$. They also do not settle equality at either threshold or prove an optimal inverse-logarithmic throughput above the sufficient coefficient.
+The table's achievable column describes first-success ASAP. [Spare-port refresh](linear_refresh.md) reduces the sufficient coefficient to $`\mu_{\mathrm{refresh}}(p)/\ln3`$, and all first-success full-reset policies are exponentially suppressed below $`\kappa_{\mathrm{rec}}(p)`$. At $`p=1/2`$, the unrestricted problem therefore has a proved exponential region below $`0.194817\ldots`$ and an inverse-logarithmic achievable rate above $`1.015504987\ldots`$. The exact unrestricted transition, the equality cases and the optimal throughput above the sufficient coefficient remain open.
 
 Weighting profiles by $`E_F`$ improves finite bounds but does not change the lattice envelope's leading exponent at $`\tau=\kappa n`$. For any fixed positive margin below radius $`\kappa n\ln3`$, the weight is bounded below by a positive constant. Taking that margin to zero recovers the same profile entropy $`f(\kappa\ln3)`$. A sharper coefficient boundary requires information beyond this counting envelope.
 

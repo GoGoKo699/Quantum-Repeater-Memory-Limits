@@ -218,9 +218,15 @@ The average raw visibility is $`\mathbb E e^{-A_n/\tau}`$, not generally $`e^{-\
 
 For $`\tau=\kappa n`$ and $`\kappa\gt\mu_p/\ln3`$, Jensen's inequality supplies a common entangled Werner input. Finitely many endpoint recurrence rounds followed by hashing give a positive constant yield, including all acceptance costs. The resulting rate is $`\Omega(1/\ln n)`$.
 
-The linear-coefficient boundary remains open. At $`p=1/2`$, exponential suppression is proved for $`\kappa\lt0.194817\ldots`$, while the construction works for $`\kappa\gt1.213652\ldots`$. The intervening region and equality cases are unresolved; inverse-logarithmic throughput is an achievable rate, not an optimality claim. See [M25](MILESTONES.md#m25), [M28](MILESTONES.md#m28) and [finite bounds](../science/finite_bounds.md#5-exponential-suppression-for-small-linear-coefficients).
+### Refresh without delaying a swap
 
-Finite bounds can nevertheless be sharp. Charging each arrival its actual $`E_F`$ places the ten-edge example $`p=1/2,\tau=1`$ between $`0.0009765625`$ and approximately $`0.0011180486`$ ebits per slot; [M23](MILESTONES.md#m23) explains that refinement.
+Take first-success times $`(1,3,1)`$ on three edges. Both swaps are scheduled for slot 3. Each outer edge has an intact pair after slot 1. Try to refresh each of those pairs in spare ports in slots 2 and 3. Keep an incumbent if a trial fails and replace it if the trial succeeds. Apply the slot-3 replacements before the two swaps. If both outer attempts succeed in slot 3, the kept birth profile is $`(3,3,3)`$ and exposure drops from four units to zero. The raw pair still arrives in slot 3, and the four refresh attempts are charged.
+
+The same calculation for geometric clocks gives a strictly smaller exposure per edge across long chains. At $`p=1/2`$, the refreshed construction achieves an inverse-logarithmic rate above $`\kappa\approx1.015505`$, while all first-success full-reset policies are exponentially suppressed below $`\kappa\approx1.213652`$. The [unrestricted exponential bound](../science/finite_bounds.md#5-exponential-suppression-for-small-linear-coefficients) extends up to about $`0.194817`$. See [M25](MILESTONES.md#m25), [M28](MILESTONES.md#m28) and the [refresh proof](../science/linear_refresh.md) for the three bounds.
+
+## 8. Finite bounds and the role of the noise channel
+
+Charging each arrival its actual $`E_F`$ places the ten-edge example $`p=1/2,\tau=1`$ between $`0.0009765625`$ and approximately $`0.0011180486`$ ebits per slot; [M23](MILESTONES.md#m23) explains that refinement.
 
 For pure phase noise, positive hashing yield survives at every positive visibility. The [noise comparison](../science/noise_comparison.md) proves zero leading chain-length exponent for every diverging lifetime, including sublinear ones. That rate can still be tiny and require large coding blocks.
 

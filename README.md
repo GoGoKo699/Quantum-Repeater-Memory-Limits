@@ -2,7 +2,7 @@
 
 ## How much can scheduling recover from noisy memories?
 
-A repeater chain can save successful elementary pairs, replace old ones and choose which segments to join. Its endpoints can then distill the delivered pairs collectively. This project determines the leading scheduling gain in the resulting entanglement rate when intermediate stations use unencoded memories and Bell swaps.
+A repeater chain can save successful elementary pairs, replace old ones and choose which segments to join. Its endpoints can then distill the delivered pairs collectively. This project determines the leading scheduling gain in the resulting entanglement rate when intermediate stations use unencoded memories and Bell swaps. Refreshing an unused link can also change the rate scaling at linear memory lifetime.
 
 The chain has $`n`$ elementary edges, one independent generation attempt per edge per slot, and fixed success probability $`p\in(0,1)`$. Interior qubits undergo independent Markov depolarization with visibility attenuation $`e^{-s/\tau}`$ after storage time $`s`$. Endpoint memories are ideal. Classical control, noisy buffer capacity and endpoint LOCC are unrestricted within the [precise Bell-link model](science/model.md). Intermediate purification, quantum error correction and quantum reinjection from the endpoints are outside this model.
 
@@ -55,15 +55,18 @@ The [finite bounds](science/finite_bounds.md) sharpen the upper bound by weighti
 
 ebits per slot.
 
-A linear lifetime can support a much larger rate. For
+## Refreshing links at linear lifetime
+
+At $`\tau_n/n\to\kappa`$, [refreshing unswapped links](science/linear_refresh.md) reaches $`\Omega(1/\ln n)`$ ebits per slot for a range of lifetimes where every first-success full-reset policy is exponentially suppressed. Attempt a fresh pair in spare ports until the first adjacent Bell swap, keeping the old pair whenever an attempt fails. This preserves each swap time and delivery time, at the same limit of one attempt per edge per slot. It uses additional attempts on otherwise idle edges and at most four allocated qubit ports per interior station.
+
+With $`q=1-p`$ and $`\mu_p=2q/(1-q^2)`$, the interval is
 
 ```math
-\tau=\kappa n,
-\qquad
-\kappa\gt\frac{2(1-p)}{p(2-p)\ln3},
+\frac{\mu_p}{\ln 3}\left(1-\frac{q}{(1+q+q^2)^2}\right)
+\lt\kappa\lt\frac{\mu_p}{\ln 3}.
 ```
 
-an ASAP/reset construction followed by endpoint recurrence and hashing achieves $`\Omega(1/\ln n)`$ ebits per slot. A separate converse proves exponential suppression for sufficiently small linear coefficients. The coefficient interval between these two sufficient conditions remains unresolved. The [achievability proof](science/achievability.md) accounts for correlated cycle durations, missed deadlines and all distillation failures.
+For $`p=1/2`$ this is approximately $`(1.015505,1.213652)`$. The [all-policy exponential bound](science/finite_bounds.md#5-exponential-suppression-for-small-linear-coefficients) gives a separate region below approximately $`0.194817`$ at that probability. The exact unrestricted transition remains open.
 
 The noise channel matters. With pure phase dephasing and the same coherence attenuation, every diverging lifetime permits a rate with zero leading distance exponent. The [noise comparison](science/noise_comparison.md) supplies an explicit achievable bound and a reproducible finite-chain illustration. A scalar memory lifetime alone does not determine the rate law.
 
@@ -74,6 +77,7 @@ The noise channel matters. With pure phase dephasing and the same coherence atte
 | Learn the project from its foundations | [Learning guide](learning/README.md), [source bridge](learning/SOURCE_BRIDGE.md), [30 milestones](learning/MILESTONES.md) and [worked tutorial](learning/TUTORIAL.md) |
 | Understand the physical question and its limits | [Interpretation](science/interpretation.md), then [model](science/model.md) |
 | Check the theorem | [Scheduling theorem](science/scheduling.md), [model](science/model.md), [adaptive converse](science/adaptive_converse.md), [finite bounds](science/finite_bounds.md) |
+| Compare refresh with first-success at linear lifetime | [Refresh theorem, schedule and proof](science/linear_refresh.md) |
 | Check the constructions and noise distinction | [Achievability](science/achievability.md), then [noise comparison](science/noise_comparison.md) |
 | Reproduce supporting calculations | [Verification guide](verification/README.md) and its recorded results |
 | Compare with prior work | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
@@ -84,7 +88,7 @@ The learning route uses one educational anchor, Wilde's author notes dated 5 Dec
 
 ## Relation to prior work
 
-The Bell-state noise bookkeeping and ASAP total-variation representation are established ingredients, including in [Goodenough, Coopmans and Towsley](references/RELATED_WORK.md#gct25) and [Kamin and coauthors](references/RELATED_WORK.md#kamin23). The contribution combines the adaptive rate bound with a two-slot schedule that attains the sharp subleading correction and a matching first-success benchmark. The [related-work comparison](references/RELATED_WORK.md) distinguishes this operational bound from specified-policy analyses, finite-chain scheduling optimization and propagation-sensitive memory limits.
+The Bell-state noise bookkeeping and ASAP total-variation representation are established ingredients, including in [Goodenough, Coopmans and Towsley](references/RELATED_WORK.md#gct25) and [Kamin and coauthors](references/RELATED_WORK.md#kamin23). The two-slot schedule attains the adaptive rate bound through its first subleading correction. The refresh schedule proves a separate rate separation from first-success full resets at linear lifetime. The [related-work comparison](references/RELATED_WORK.md) distinguishes this operational bound from specified-policy analyses, finite-chain scheduling optimization and propagation-sensitive memory limits.
 
 ## Purpose
 

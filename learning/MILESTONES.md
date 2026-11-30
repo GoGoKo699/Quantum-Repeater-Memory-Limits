@@ -343,17 +343,17 @@ The single educational anchor is **Mark M. Wilde, *From Classical to Quantum Sha
 **Source pointers.** Local derivations: [profile entropy](../science/finite_bounds.md#4-entropy-of-the-profile-count) and [exponential suppression for small linear coefficients](../science/finite_bounds.md#5-exponential-suppression-for-small-linear-coefficients).
 
 <a id="m26"></a>
-### M26. What an ASAP/reset factory produces
+### M26. What ASAP and refresh factories produce
 
-**Central question.** What timing and state quality result from first-success acquisition and immediate local swaps?
+**Central question.** How can refresh change the state quality while preserving first-success delivery time?
 
-**Understanding target.** Explain the feasibility of the local swap schedule, the logarithmic mean completion time and the linear mean accumulated exposure. Distinguish the average visibility from visibility evaluated at average exposure. Recognize that a cycle's duration and state quality can be correlated even though different reset cycles are iid.
+**Understanding target.** Explain the feasibility of the local swap schedule, the logarithmic mean completion time and the linear mean accumulated exposure. Trace a successful refresh that advances a birth time without advancing or delaying any swap. Distinguish the average visibility from visibility evaluated at average exposure. Recognize that a cycle's duration and state quality can be correlated even though different reset cycles are iid.
 
-**Dependencies and story role.** Uses [M03](#m03), [M04](#m04), [M06](#m06), [M13](#m13) and [M17](#m17). It introduces the separate construction used in the linear-lifetime regime.
+**Dependencies and story role.** Uses [M03](#m03), [M04](#m04), [M06](#m06), [M13](#m13) and [M17](#m17). It identifies which exposure enters the linear-lifetime construction.
 
-**Conceptual connection.** The inherited ASAP factory exposes the resource that the converse detects: quick completion can coexist with extensive memory exposure. Its state and timing statistics are inputs to a separate rate argument.
+**Conceptual connection.** The inherited ASAP factory exposes the resource that the converse detects: quick completion can coexist with extensive memory exposure. Refresh lowers the coefficient of that extensive exposure while keeping the delivery clock. Both sets of statistics are inputs to the rate argument.
 
-**Source pointers.** Canonical construction: [ASAP/reset protocol](../science/achievability.md#the-asapreset-protocol) and [averaging the raw state](../science/achievability.md#averaging-the-raw-state). Inherited repeater analysis: [GCT25](../references/RELATED_WORK.md#gct25).
+**Source pointers.** Canonical construction: [ASAP/reset protocol](../science/achievability.md#the-asapreset-protocol) and [averaging the raw state](../science/achievability.md#averaging-the-raw-state). See [refresh and exact exposure](../science/linear_refresh.md#coupling-and-exact-exposure) and the [worked example](TUTORIAL.md#refresh-without-delaying-a-swap). Inherited repeater analysis: [GCT25](../references/RELATED_WORK.md#gct25).
 
 <a id="m27"></a>
 ### M27. Converting reset cycles into a fixed-deadline rate
@@ -371,15 +371,15 @@ The single educational anchor is **Mark M. Wilde, *From Classical to Quantum Sha
 <a id="m28"></a>
 ### M28. A sufficient linear lifetime for distillation
 
-**Central question.** How much lifetime suffices for a positive constant distillation yield per reset cycle?
+**Central question.** When does refreshing yield an inverse-logarithmic rate while first-success resets are exponentially suppressed?
 
-**Understanding target.** Connect the Jensen visibility bound at $`\tau=\kappa n`$ to a common entangled Werner input when $`\kappa\gt\mu_p/\ln3`$. Explain how finitely many endpoint recurrence rounds followed by hashing give a constant positive yield after all acceptance costs. Combine this with [M27](#m27) to obtain the inverse-logarithmic achievable rate.
+**Understanding target.** Connect the Jensen visibility bound at $`\tau=\kappa n`$ to a common entangled Werner input when $`\kappa\gt\mu_{\mathrm{refresh}}(p)/\ln3`$. Use endpoint recurrence and hashing with [M27](#m27) to obtain the inverse-logarithmic rate. Split adjacent first-success differences into two parity classes to explain the exponential converse below $`\mu_p/\ln3`$.
 
-**Dependencies and story role.** Integrates [M11](#m11) and [M25](#m25)–[M27](#m27). It supplies the constructive half of the linear-lifetime comparison.
+**Dependencies and story role.** Integrates [M11](#m11) and [M25](#m25)–[M27](#m27). It proves the linear-lifetime comparison at matched source bandwidth.
 
-**Conceptual connection.** The needed purification occurs at the ideal endpoints, within the model. The sufficient coefficient differs from the converse coefficient, and the achievable throughput is not asserted to be optimal.
+**Conceptual connection.** The needed purification occurs at the ideal endpoints, within the model. The restricted converse isolates acquisition policy. Compare its larger coefficient with the all-policy coefficient in [M25](#m25).
 
-**Source pointers.** Canonical construction and cost accounting: [two-way LOCC coefficient](../science/achievability.md#a-sufficient-linear-lifetime-coefficient-using-two-way-locc). Coefficient comparison: [finite bounds, §5](../science/finite_bounds.md#5-exponential-suppression-for-small-linear-coefficients). Imported recurrence and hashing: [BDSW96](../references/RELATED_WORK.md#bdsw96).
+**Source pointers.** [Refresh rate and restricted converse](../science/linear_refresh.md). Distillation costs: [two-way LOCC coefficient](../science/achievability.md#a-sufficient-linear-lifetime-coefficient-using-two-way-locc). Coefficient comparison: [finite bounds, §5](../science/finite_bounds.md#5-exponential-suppression-for-small-linear-coefficients). Imported recurrence and hashing: [BDSW96](../references/RELATED_WORK.md#bdsw96).
 
 <a id="m29"></a>
 ### M29. The noise channel changes the rate exponent
@@ -399,13 +399,13 @@ The single educational anchor is **Mark M. Wilde, *From Classical to Quantum Sha
 
 **Central question.** What has the project resolved, and which changes of resources or regimes require a different conclusion?
 
-**Understanding target.** Connect the architecture, causal invariant, genealogy, profile envelope and endpoint budget to the two-slot schedule. Identify the sharp depolarizing scheduling gain, the scope of the first-success comparison and the unresolved linear-coefficient interval. Explain why generation bandwidth, intermediate quantum operations, endpoint quantum feedback and noise correlations affect the result.
+**Understanding target.** Connect the architecture, causal invariant, genealogy, profile envelope and endpoint budget to the two-slot schedule. Identify the sharp depolarizing scheduling gain, the rate separation from first-success full resets and the open unrestricted transition. Explain why generation bandwidth, intermediate quantum operations, endpoint quantum feedback and noise correlations affect the result.
 
 **Dependencies and story role.** Integrates [M13](#m13), [M22](#m22)–[M25](#m25) and [M28](#m28)–[M29](#m29). This is the global synthesis of Phase II and of the map.
 
 **Conceptual connection.** The result is an architecture theorem with a precisely charged source clock. Its physical meaning depends on fixed generation probability and bandwidth, the memory channel and the permitted quantum interface; it is not a capacity theorem for every repeater architecture.
 
-**Source pointers.** Canonical synthesis: [sharp scheduling law](../science/scheduling.md) and [interpretation](../science/interpretation.md), especially [bandwidth](../science/interpretation.md#buffer-capacity-and-source-bandwidth), [the unresolved coefficient boundary](../science/interpretation.md#a-linear-lifetime-is-an-order-threshold-not-a-solved-phase-boundary) and [physical units and scope](../science/interpretation.md#physical-units-and-model-boundary). Attribution: [what the comparison establishes](../references/RELATED_WORK.md#what-the-comparison-establishes). Authoritative assumptions: [model](../science/model.md).
+**Source pointers.** Canonical synthesis: [sharp scheduling law](../science/scheduling.md) and [interpretation](../science/interpretation.md), especially [bandwidth](../science/interpretation.md#buffer-capacity-and-source-bandwidth), [the linear-lifetime comparison](../science/interpretation.md#what-refresh-changes-at-linear-lifetime) and [physical units and scope](../science/interpretation.md#physical-units-and-model-boundary). Attribution: [what the comparison establishes](../references/RELATED_WORK.md#what-the-comparison-establishes). Authoritative assumptions: [model](../science/model.md).
 
 ## Continuing through the scientific sources
 

@@ -48,17 +48,11 @@ For depolarization, a completed pair becomes separable once its visibility falls
 
 Under pure dephasing, the output instead occupies two Bell states and has a positive hashing yield at every positive visibility. The [noise comparison](noise_comparison.md) proves that every diverging lifetime permits a rate with zero leading distance exponent. That rate can still be very small. The result uses unlimited ideal endpoint storage and takes the coding horizon to infinity at each fixed chain length.
 
-## A linear lifetime is an order threshold, not a solved phase boundary
+## What refresh changes at linear lifetime
 
-For $`\tau_n=\kappa n`$, the finite-volume entropy bound proves exponential suppression for a nonempty interval of small coefficients. A recurrence-and-hashing construction proves an inverse-logarithmic rate whenever
+For $`\tau_n/n\to\kappa`$, the finite-volume entropy bound proves exponential suppression for small coefficients. At larger coefficients, [spare-port refresh](linear_refresh.md) lowers the mean exposure per edge while preserving every first-success swap time. Each refresh attempt uses an edge that would otherwise sit idle. Even a failed refresh preserves readiness because the previous pair waits in its own port.
 
-```math
-\kappa\gt \frac{\mu_p}{\ln3},
-\qquad
-\mu_p=\frac{2(1-p)}{p(2-p)}.
-```
-
-At $`p=1/2`$, the proved exponential region is $`\kappa\lt0.194817\ldots`$, while the construction works for $`\kappa\gt1.213652\ldots`$. The interval between these sufficient regions and their boundaries is unresolved. The statements establish the required order of lifetime and useful coefficient bounds without identifying an exact transition.
+At $`p=1/2`$, refresh lowers the sufficient coefficient for an inverse-logarithmic distilled rate from approximately $`1.213652`$ to $`1.015505`$. Every first-success full-reset policy remains exponentially suppressed below $`1.213652\ldots`$, even when it aborts based on the current state of the chain. This separates the two acquisition strategies. The unrestricted exponential bound applies below $`0.194817\ldots`$, and the unrestricted transition remains open.
 
 ## Physical units and model boundary
 

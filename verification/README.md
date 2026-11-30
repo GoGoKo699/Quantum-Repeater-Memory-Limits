@@ -1,6 +1,6 @@
 # Reproducible finite checks
 
-Four standalone programs check finite combinatorics, the two-slot schedule, local noisy Bell swaps and numerical rate bounds. They use no Monte Carlo or external data. The analytical claims are proved in the [science pages](../science/README.md); these checks do not certify the all-policy converse or the endpoint-distillation argument.
+Five standalone programs check finite combinatorics, two-slot scheduling, spare-port refresh, local noisy Bell swaps and numerical rate bounds. They use no Monte Carlo or external data. The analytical claims are proved in the [science pages](../science/README.md); these checks do not certify the all-policy converse or the endpoint-distillation argument.
 
 The separate [hosted mathematics check](hosted/README.md) compares actual GitHub rendering with the pinned Markdown source. Its structural report and screenshots concern presentation, independently of the numerical checks below.
 
@@ -21,10 +21,11 @@ The wrapper invokes the following exact commands and stops on the first failure:
 ```bash
 python verification/check_repeater_small.py
 python verification/check_finite_bounds.py
+python verification/check_linear_refresh.py
 python verification/repeater_bounds.py --plot
 ```
 
-The wrapper runs the three original numerical programs. The standalone scheduling check uses only the Python standard library and writes no files. Run without `-O`, since assertions implement the finite checks. `python verification/run_all.py --no-plot` runs the same numerical checks without generating the figure. Each script locates its output directories relative to its own file, independently of the caller's working directory. Existing generated outputs are replaced on rerun.
+The wrapper includes the spare-port refresh check. The standalone scheduling and refresh checks use only the Python standard library and write no files. Run without `-O`, since assertions implement the finite checks. `python verification/run_all.py --no-plot` runs the same numerical checks without generating the figure. Each script locates its output directories relative to its own file, independently of the caller's working directory. Existing generated outputs are replaced on rerun.
 
 ## What is checked
 
@@ -33,6 +34,7 @@ The wrapper runs the three original numerical programs. The standalone schedulin
 | [check_repeater_small.py](check_repeater_small.py) | Brute-force integer balls for dimensions 0–4 and budgets 0–4; eight exact threshold cases; six density-matrix parameter cases with one or two Bell swaps | 25 integer cases, 8 threshold cases and all 60 Bell-outcome branches passed |
 | [check_finite_bounds.py](check_finite_bounds.py) | Independent shell-sum reconstruction and lattice-entropy bound for dimensions 1–25 and radii 0–50; coefficient and weighted-bound examples | All 1,275 finite cases passed; no positive log-bound excess |
 | [check_scheduling.py](check_scheduling.py) | Exact two-slot acceptance probabilities, stored-qubit occupancy, storage exposure and first-success benchmarks | 66 schedules, 254 accepted time profiles, 41 isolated-late counts and 90 exact weighted first-success bounds |
+| [check_linear_refresh.py](check_linear_refresh.py) | Explicit link joins for all one-, two- and four-edge histories over four slots. Exact rational sums with a geometric tail enclosure verify the exposure and extra-attempt means. | All 65,808 histories preserve every swap and delivery time. Of 50,625 completed four-edge histories, 21,429 reduce exposure. All eight rational comparisons passed. |
 | [repeater_bounds.py](repeater_bounds.py) | Positive transfer recursion for ASAP visibility, checked against a closed two-edge formula at three lifetimes; exact integer profile counts and finite rate-bound illustrations | All 3 analytic comparisons passed; 11 sublinear-exponent rows, 9 ASAP noise rows and 9 coefficient rows generated |
 
 The swap check applies independent local depolarizing channels to two- and three-link Bell states. It checks the corrected Werner output, each Bell outcome's probability, and the partial-transpose threshold. Its largest Frobenius state error and largest outcome-probability error were both **2.220446049250313 × 10⁻¹⁶**, against tolerances of $`10^{-12}`$. This is a local finite-state calculation, not a simulation of arbitrary adaptive schedules.
@@ -75,4 +77,4 @@ The ASAP visibility calculation truncates all source times at $`L`$. With $`q=1-
 
 The omitted tail of the mean-cycle sum is at most $`nq^L/p`$. Both analytic support-truncation bounds are chosen below $`10^{-14}`$. **These bounds do not include floating-point roundoff.** Stored endpoints are binary64 evaluations of mathematical bounds, not interval-arithmetic certificates. Logarithmic rate columns avoid numerical underflow for very small rates.
 
-The recurrence calculation includes every acceptance probability and the factor of one half per round. Its displayed yield is an achievable recurrence-plus-hashing lower bound, not optimal two-way distillability. A zero depolarizing yield in the ASAP table applies to the displayed timing-forgetting construction; it does not show that every allowed policy has zero rate. The lifetime coefficients bound established regions and leave an unresolved interval, as described in [achievability](../science/achievability.md) and [finite bounds](../science/finite_bounds.md).
+The recurrence calculation includes every acceptance probability and the factor of one half per round. Its displayed yield is an achievable recurrence-plus-hashing lower bound, not optimal two-way distillability. A zero depolarizing yield in the ASAP table applies to the displayed timing-forgetting construction; it does not show that every allowed policy has zero rate. The lifetime coefficients bound established regions and leave an unresolved interval, as described in [refresh](../science/linear_refresh.md) and [finite bounds](../science/finite_bounds.md).

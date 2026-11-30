@@ -167,4 +167,4 @@ R_n(\kappa n,p)\ge\frac{D_\ell(F_*)}{\mathbb ET_n}
 }
 ```
 
-Direct hashing alone would require $`\kappa\gt\mu_p/[-\ln v_{\rm hash}]`$, where $`v_{\rm hash}\simeq0.7476138334`$. That stronger condition is unnecessary with two-way endpoint LOCC. The coefficient comparison with the converse, and its unresolved interval, are given in [finite bounds](finite_bounds.md).
+Direct hashing alone would require $`\kappa\gt\mu_p/[-\ln v_{\rm hash}]`$, where $`v_{\rm hash}\simeq0.7476138334`$. That stronger condition is unnecessary with two-way endpoint LOCC. This sufficient coefficient is for first-success ASAP. [Spare-port refresh](linear_refresh.md) preserves its cycle duration and lowers the required lifetime. [Finite bounds](finite_bounds.md) compare both constructions with the unrestricted converse.

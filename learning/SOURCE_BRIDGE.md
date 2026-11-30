@@ -124,4 +124,4 @@ of first cycles in an infinite-run iid reference. The real protocol uses the sam
 \Pr(T_1+\cdots+T_{m_H}\gt H).
 ```
 
-The latter vanishes by the law of large numbers. A raw yield of $`d`$ ebits per pair therefore supplies rate $`d/\mathbb ET`$ as a supremum. Recurrence rejections, failed elementary attempts and late cycles all remain charged. The limit $`H\to\infty`$ is taken at fixed $`n,\tau,p`$ before the large-chain comparison.
+The latter vanishes by the law of large numbers. A raw yield of $`d`$ ebits per pair therefore supplies rate $`d/\mathbb ET`$ as a supremum. Recurrence rejections, failed elementary attempts and late cycles all remain charged. The limit $`H\to\infty`$ is taken at fixed $`n,\tau,p`$ before the large-chain comparison. [Refresh](../science/linear_refresh.md) keeps the first-success cycle time and improves the input visibility. Its attempt count, local memory exposure and first-success tail comparison are project-specific.

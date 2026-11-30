@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Run the three finite scientific checks and record their environment/results.
+"""Run finite scientific checks and record their environment/results.
 
 From the repository root: python verification/run_all.py [--no-plot]
-This wrapper adds no scientific tests; it invokes the three standalone scripts.
+Each check is available as a standalone script.
 """
 from __future__ import annotations
 import argparse
@@ -31,6 +31,7 @@ def main(make_plot=True):
     steps = [
         ('check_repeater_small.py', []),
         ('check_finite_bounds.py', []),
+        ('check_linear_refresh.py', []),
         ('repeater_bounds.py', ['--plot'] if make_plot else []),
     ]
     report = {

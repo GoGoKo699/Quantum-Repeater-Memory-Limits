@@ -58,6 +58,45 @@
         "Pa=pn(1−p)a",
         "mj−1"
       ]
+    },
+    {
+      "path": "README.md",
+      "index": 29,
+      "source_sha256": "9cd5b8ed511aba3053ff7f5d7a54463b2d960dcdee9e35fa83cc8f2b00c1862b",
+      "required_text": [
+        "κ",
+        "μp",
+        "ln3",
+        "1+q+q2"
+      ]
+    },
+    {
+      "path": "science/linear_refresh.md",
+      "index": 4,
+      "source_sha256": "bce5931cd0291eb73fa4a2f2d79d591536181cb1a6302a3ee03a31975f60e8f5",
+      "required_text": [
+        "μrefresh(p)",
+        "1+q+q2"
+      ]
+    },
+    {
+      "path": "science/linear_refresh.md",
+      "index": 6,
+      "source_sha256": "cad583174a79e1b848991c86743d09e80586be9e2ab15302cad686dc5e175eb2",
+      "required_text": [
+        "μrefresh(p)",
+        "ln3",
+        "κ"
+      ]
+    },
+    {
+      "path": "science/linear_refresh.md",
+      "index": 27,
+      "source_sha256": "4f463914812e5d225512901072b3f67c2dd62a3f78d436cd780068ff7fb52d49",
+      "required_text": [
+        "Arefresh",
+        "Bi−Gi"
+      ]
     }
   ]
 }

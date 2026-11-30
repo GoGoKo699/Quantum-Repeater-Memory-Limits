@@ -11,7 +11,7 @@ Kenneth Goodenough, Tim Coopmans and Don Towsley, **On noise in swap ASAP repeat
 
 This is the closest structural predecessor. It represents the accumulated noise of a swap-as-soon-as-possible chain through differences of adjacent elementary generation times, and develops exact generating functions, fidelity distributions and asymptotic approximations. It also analyzes a global cutoff policy. Its principal model permits perfect endpoint memories and treats the relevant Pauli noise channels.
 
-The storage-exposure identity, Bell-noise multiplication, ASAP construction and synchronized-success benchmark are inherited here. The adaptive converse counts all feasible low-variation source histories in a presampled Bernoulli field. The [scheduling theorem](../science/scheduling.md) uses a causal rule that can discard a successful trial and try that edge again. It attains the adaptive log-rate correction and gives a separate sharp coefficient for the first-success full-reset class, using the established geometric profile law.
+The storage-exposure identity, Bell-noise multiplication, ASAP construction and synchronized-success benchmark are inherited here. The adaptive converse counts all feasible low-variation source histories in a presampled Bernoulli field. The [scheduling theorem](../science/scheduling.md) uses a causal rule that can discard a successful trial and try that edge again. It attains the adaptive log-rate correction and gives a separate sharp coefficient for the first-success full-reset class, using the established geometric profile law. The [linear-lifetime refresh construction](../science/linear_refresh.md) couples directly to the same geometric clocks. Keeping an incumbent across failed refreshes preserves every swap time while changing the acquired birth times.
 
 <a id="kamin23"></a>
 ### Kamin23: rates for imperfect memories and immediate swapping
@@ -45,7 +45,7 @@ This work uses Markov decision processes to optimize entanglement distribution u
 
 Stav Haldar, Pratik J. Barge, Sumeet Khatri and Hwang Lee, **Fast and reliable entanglement distribution with quantum repeaters: Principles for improving protocols using reinforcement learning**, *Physical Review Applied* **21**, 024041 (2024). [Published article](https://doi.org/10.1103/PhysRevApplied.21.024041) · [arXiv:2303.00777v4](https://arxiv.org/html/2303.00777v4).
 
-Adaptive, state-dependent cutoffs and coordination can improve waiting time and fidelity over fixed or dynamic swap-ASAP policies. Haldar and colleagues also construct nested policies for larger chains. These improvements are compatible with the present theorem: the bound does not rule out finite-chain or subexponential gains. It fixes the leading exponential rate and the first sublinear log-rate correction in the stated model.
+Adaptive, state-dependent cutoffs and coordination can improve waiting time and fidelity over fixed or dynamic swap-ASAP policies. Haldar and colleagues also construct nested policies for larger chains. In their Section II and Figure 2, a request on an occupied elementary link discards it before the generation attempt. The [refresh policy](../science/linear_refresh.md) reserves spare ports, so a failed attempt preserves the incumbent. This permits a same-history delivery-time comparison and a linear-lifetime separation in distilled-ebit rate. The laws use the original one-attempt bandwidth and explicitly count extra attempts.
 
 <a id="laurenza22"></a>
 ### Laurenza22: capacity bounds with lossy repeater stations
@@ -92,7 +92,7 @@ The bilateral isotropic twirl preserves the target singlet fraction and is an LO
 
 ## What the comparison establishes
 
-The prior works supply the noise bookkeeping, practical scheduling motivations and standard distillation machinery. The adaptive source-profile envelope and the endpoint entanglement budget give an upper rate bound. The two-slot construction attains its first log-rate correction for sublinear memory lifetimes, and the first-success reset analysis identifies the part of that gain due to selective retention.
+The prior works supply the noise bookkeeping, practical scheduling motivations and standard distillation machinery. The adaptive source-profile envelope and the endpoint entanglement budget give an upper rate bound. The two-slot construction attains its first log-rate correction for sublinear memory lifetimes. At linear lifetime the refresh construction gives an inverse-logarithmic rate in a range where first-success full resets are exponentially suppressed.
 
 The result is an architecture theorem. It makes no unrestricted quantum-network capacity claim and does not compare all hardware resources through a single scalar coherence time. The [interpretation](../science/interpretation.md) explains how bandwidth, intermediate quantum processing and source timing enter that boundary.
 

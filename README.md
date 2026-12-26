@@ -2,9 +2,11 @@
 
 ## How much can scheduling recover from noisy memories?
 
-A repeater chain can save successful elementary pairs, replace old ones and choose which segments to join. Its endpoints can then distill the delivered pairs collectively. This project determines the leading scheduling gain in the resulting entanglement rate when intermediate stations use unencoded memories and Bell swaps. Refreshing an unused link can also change the rate scaling at linear memory lifetime.
+**An older link can keep a long chain delivering Bell pairs at a constant rate.** Suppose each elementary source succeeds half the time and the memory lifetime in slots is 80% of the number of edges. Any schedule that lets the birth times of its links change direction only a sublinear number of times along each delivered chain has exponentially small rate. A [schedule that crosses failures using segments from the preceding slot](science/turns.md) achieves a positive constant rate. It pays for both stored ends of every such segment and for all queueing delays.
 
 The chain has $`n`$ elementary edges, one independent generation attempt per edge per slot, and fixed success probability $`p\in(0,1)`$. Interior qubits undergo independent Markov depolarization with visibility attenuation $`e^{-s/\tau}`$ after storage time $`s`$. Endpoint memories are ideal. Classical control, noisy buffer capacity and endpoint LOCC are unrestricted within the [precise Bell-link model](science/model.md). Intermediate purification, quantum error correction and quantum reinjection from the endpoints are outside this model.
+
+## Shorter memory lifetimes
 
 Let $`R_n(\tau,p)`$ be the optimal distilled-ebit rate per source slot, with fixed output size and vanishing unconditional error. For fixed $`p`$ and $`1\ll\tau_n\ll n`$, the [sharp scheduling law](science/scheduling.md) is
 
@@ -53,7 +55,7 @@ The [finite bounds](science/finite_bounds.md) sharpen the upper bound by weighti
 0.0009765625\ \le\ R_{10}(1,1/2)\ \le\ 0.0011180486153
 ```
 
-ebits per slot.
+ebits per slot. Counting the failed attempts that a [minimum-variation profile](science/turns.md#a-stronger-bound-for-every-schedule) requires tightens the upper bound to about 0.001047306.
 
 ## Refreshing links at linear lifetime
 
@@ -66,7 +68,19 @@ With $`q=1-p`$ and $`\mu_p=2q/(1-q^2)`$, the interval is
 \lt\kappa\lt\frac{\mu_p}{\ln 3}.
 ```
 
-For $`p=1/2`$ this is approximately $`(1.015505,1.213652)`$. The [all-policy exponential bound](science/finite_bounds.md#5-exponential-suppression-for-small-linear-coefficients) gives a separate region below approximately $`0.194817`$ at that probability. The exact unrestricted transition remains open.
+For $`p=1/2`$ this is approximately $`(1.015505,1.213652)`$. A schedule that overlaps many deliveries can improve both the lifetime requirement and the throughput, at an additional cost in buffer space.
+
+## How many turns does a successful chain need?
+
+Trace one delivered pair back to its elementary sources. Read their birth slots in order along the chain, ignore ties, and count changes between increasing and decreasing times. For example, $`(5,4,4,4,5)`$ has one turn. The [turn theorem](science/turns.md) gives the exact log-rate exponent when each delivery has $`o(n)`$ turns.
+
+| At $`p=1/2`$ with $`\tau_n/n\to\kappa`$ | Guaranteed behavior |
+| --- | --- |
+| $`\kappa\lt 0.2958867`$ | Every permitted schedule has exponentially small rate. |
+| $`9/(11\ln3)\lt\kappa\lt 1/\ln3`$ | Constant rate is possible. Even a sufficiently small linear cap on turns per pair forces exponential suppression. |
+| $`\kappa\gt 1/\ln3`$ | A forward schedule with zero turns suffices for constant rate. |
+
+The middle interval is approximately $`(0.744741,0.910239)`$. In the [construction](science/turns.md#using-a-segment-from-the-preceding-slot), swap consecutive unused successes into segments. At a failure, use a whole stored segment when it covers the gap and reaches far enough. Overlap many packets in [successive groups of edges](science/turns.md#moving-many-packets-at-once). A linear number of noisy buffers per intermediate station suffices, with the same one-attempt bandwidth. The exact unrestricted lifetime threshold remains open.
 
 The noise channel matters. With pure phase dephasing and the same coherence attenuation, every diverging lifetime permits a rate with zero leading distance exponent. The [noise comparison](science/noise_comparison.md) supplies an explicit achievable bound and a reproducible finite-chain illustration. A scalar memory lifetime alone does not determine the rate law.
 
@@ -77,6 +91,7 @@ The noise channel matters. With pure phase dephasing and the same coherence atte
 | Learn the project from its foundations | [Learning guide](learning/README.md), [source bridge](learning/SOURCE_BRIDGE.md), [30 milestones](learning/MILESTONES.md) and [worked tutorial](learning/TUTORIAL.md) |
 | Understand the physical question and its limits | [Interpretation](science/interpretation.md), then [model](science/model.md) |
 | Check the theorem | [Scheduling theorem](science/scheduling.md), [model](science/model.md), [adaptive converse](science/adaptive_converse.md), [finite bounds](science/finite_bounds.md) |
+| Understand the constant rate at linear lifetime | [Worked crossing](learning/TUTORIAL.md#crossing-a-fresh-failure), [turn theorem and proof](science/turns.md) |
 | Compare refresh with first-success at linear lifetime | [Refresh theorem, schedule and proof](science/linear_refresh.md) |
 | Check the constructions and noise distinction | [Achievability](science/achievability.md), then [noise comparison](science/noise_comparison.md) |
 | Reproduce supporting calculations | [Verification guide](verification/README.md) and its recorded results |
@@ -86,9 +101,19 @@ The [science map](science/README.md) identifies the authoritative page for each 
 
 The learning route uses one educational anchor, Wilde's author notes dated 5 December 2021, with version-specific section pointers and locally supplied explanations of the adaptive repeater argument. The shared milestone map describes the project's understanding targets and dependencies.
 
+## Run the finite checks
+
+From the repository root use the commands below after installing the [verification dependencies](verification/requirements.txt). The last two checks use only the Python standard library.
+
+```bash
+python verification/run_all.py --no-plot
+python verification/check_scheduling.py
+python verification/check_turns.py
+```
+
 ## Relation to prior work
 
-The Bell-state noise bookkeeping and ASAP total-variation representation are established ingredients, including in [Goodenough, Coopmans and Towsley](references/RELATED_WORK.md#gct25) and [Kamin and coauthors](references/RELATED_WORK.md#kamin23). The two-slot schedule attains the adaptive rate bound through its first subleading correction. The refresh schedule proves a separate rate separation from first-success full resets at linear lifetime. The [related-work comparison](references/RELATED_WORK.md) distinguishes this operational bound from specified-policy analyses, finite-chain scheduling optimization and propagation-sensitive memory limits.
+The Bell-state noise bookkeeping and ASAP total-variation representation are established ingredients, including in [Goodenough, Coopmans and Towsley](references/RELATED_WORK.md#gct25) and [Kamin and coauthors](references/RELATED_WORK.md#kamin23). The two-slot schedule attains the adaptive rate bound through its first subleading correction. The refresh schedule proves a separate rate separation from first-success full resets at linear lifetime. Earlier [sequential and multiplexed protocols](references/RELATED_WORK.md#sequential-service-and-time-multiplexing) motivate the timing model. The turn bound compares schedules by the profiles they can deliver, including adaptive choices and arbitrary endpoint distillation. The [related-work comparison](references/RELATED_WORK.md) distinguishes this operational bound from specified-policy analyses, finite-chain scheduling optimization and propagation-sensitive memory limits.
 
 ## Purpose
 

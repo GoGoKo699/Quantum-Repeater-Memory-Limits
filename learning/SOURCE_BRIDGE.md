@@ -87,6 +87,12 @@ K(n,a)=\sum_{j=0}^{\min(n-1,a)}2^j\binom{n-1}{j}\binom aj.
 
 Assigning probability $`p^n`$ to a profile selected adaptively by the controller would not justify this step. The proof instead sums over fixed potential profiles before taking expectation. The [two-slot schedule](../science/scheduling.md) makes the count tight at the scale of the logarithmic rate gain for diverging sublinear lifetimes and at the polynomial order for fixed lifetimes. Each block can realize several run lengths at the cost of one unit of exposure, independently of the other blocks. The [worked example](TUTORIAL.md#how-to-attain-the-sublinear-scheduling-gain) shows why block boundaries add zero.
 
+### From Bell swaps to turns
+
+The draft's depolarizing channel and teleportation sections explain the two ingredients in a stored segment. Depolarization multiplies each surviving end's visibility by $`e^{-1/\tau}`$ in one slot. A corrected Bell measurement carries the accumulated factor to the longer link. If a segment was joined immediately on creation, storing it for one slot charges its two interior ends, independent of how many source edges it spans.
+
+Use the [five-edge example](TUTORIAL.md#crossing-a-fresh-failure) to locate the two charged qubits. Next mark the signs of the changes in birth time as you walk through the source edges. The [few-turn proof](../science/turns.md#few-turns-constrain-the-available-histories) converts that list into independent searches on new edges for a fixed description. The [pipeline argument](../science/turns.md#moving-many-packets-at-once) separately accounts for the waiting time of a moving endpoint. Both arguments depend on this project's source clock.
+
 ### An entanglement budget for the entire endpoint stream
 
 The [endpoint budget](../science/adaptive_converse.md#endpoint-entanglement-budget) uses the convex-roof quantity $`E_F`$, together with its explicitly cited average LOCC monotonicity and tensor-product subadditivity. An incoming pair is charged only after the conditional tensor-factor statement has been proved. Extraction obeys

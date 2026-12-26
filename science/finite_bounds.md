@@ -142,7 +142,9 @@ The resulting rates, in ebits per source slot, are:
 | Unweighted profile-count upper bound | 0.0185546875 |
 | Entanglement-weighted upper bound | 0.0011180486153 |
 
-The weighted upper bound is a factor $`1.1448818`$ above synchronized generation. Profiles with one unit of variation are numerous, but their raw Werner states lie close to the separability threshold and carry little entanglement of formation. Charging their full one-ebit maximum obscures this finite-size restriction.
+The [minimum-variation refinement](turns.md#a-stronger-bound-for-every-schedule) adds an absence factor $`q^m`$ to each shell. Here the only positive radius is one, so the excess over synchronized generation halves. The resulting upper bound is approximately $`0.00104730556`$ ebits per slot.
+
+The original weighted upper bound is a factor $`1.1448818`$ above synchronized generation. Profiles with one unit of variation are numerous, but their raw Werner states lie close to the separability threshold and carry little entanglement of formation. Charging their full one-ebit maximum obscures this finite-size restriction.
 
 ## 4. Entropy of the profile count
 

@@ -330,17 +330,17 @@ The single educational anchor is **Mark M. Wilde, *From Classical to Quantum Sha
 **Source pointers.** Canonical result and proof: [sharp scheduling law](../science/scheduling.md). Worked mechanism: [two-slot frame](TUTORIAL.md#how-to-attain-the-sublinear-scheduling-gain). Counting foundation: [entropy of the profile count](../science/finite_bounds.md#4-entropy-of-the-profile-count).
 
 <a id="m25"></a>
-### M25. Small linear lifetime coefficients
+### M25. Failed slots and changes of direction
 
-**Central question.** Does a lifetime proportional to chain length immediately remove exponential suppression?
+**Central question.** At linear memory lifetime, what can the shape of a successful history tell us about the rate?
 
-**Understanding target.** Interpret the profile entropy function $`f`$ and the condition $`f(\kappa\ln3)\lt\ln(1/p)`$ for a negative rate exponent at $`\tau_n\sim\kappa n`$. Explain the meaning of the sufficient converse coefficient $`\kappa_{\mathrm{count}}`$ and why it is not an identified optimal transition.
+**Understanding target.** Begin with the profile entropy $`f`$. For each first-edge slot select a minimum-variation history and identify the forced failures in its jumps. Explain the extra factor $`q^m`$ at total variation $`m`$. For a profile with few turns, prescribe each run's start and direction. Show why greedy waiting distances on successive new edges are independent and why the count of run descriptions is subexponential.
 
-**Dependencies and story role.** Develops [M18](#m18) and [M24](#m24) at the linear scale. It supplies the upper-bound side of the eventual comparison with an achievable coefficient.
+**Dependencies and story role.** Develops [M18](#m18), [M23](#m23) and [M24](#m24) at the linear scale. The result sets the exposure target for the schedule in [M28](#m28).
 
-**Conceptual connection.** Establishing the required order of a resource and determining its exact critical coefficient are different achievements. The entropy envelope gives quantitative information without solving the whole linear regime.
+**Conceptual connection.** The unrestricted bound can choose an optimal profile after seeing all flags. The few-turn bound can even search backward in time. Both are ways of ruling out histories without assuming that a controller can see the future.
 
-**Source pointers.** Local derivations: [profile entropy](../science/finite_bounds.md#4-entropy-of-the-profile-count) and [exponential suppression for small linear coefficients](../science/finite_bounds.md#5-exponential-suppression-for-small-linear-coefficients).
+**Source pointers.** Compare the [profile entropy](../science/finite_bounds.md#4-entropy-of-the-profile-count), [minimum-variation argument](../science/turns.md#a-stronger-bound-for-every-schedule) and [directed runs](../science/turns.md#few-turns-constrain-the-available-histories).
 
 <a id="m26"></a>
 ### M26. What ASAP and refresh factories produce
@@ -369,17 +369,17 @@ The single educational anchor is **Mark M. Wilde, *From Classical to Quantum Sha
 **Source pointers.** Local project lemma: [from reset cycles to deterministic-horizon rates](../science/achievability.md#from-reset-cycles-to-deterministic-horizon-rates). Rate criterion: [observed histories and operational rate](../science/model.md#observed-histories-and-operational-rate).
 
 <a id="m28"></a>
-### M28. A sufficient linear lifetime for distillation
+### M28. Paying for a stored segment
 
-**Central question.** When does refreshing yield an inverse-logarithmic rate while first-success resets are exponentially suppressed?
+**Central question.** When can a segment with two aging ends give constant throughput?
 
-**Understanding target.** Connect the Jensen visibility bound at $`\tau=\kappa n`$ to a common entangled Werner input when $`\kappa\gt\mu_{\mathrm{refresh}}(p)/\ln3`$. Use endpoint recurrence and hashing with [M27](#m27) to obtain the inverse-logarithmic rate. Split adjacent first-success differences into two parity classes to explain the exponential converse below $`\mu_p/\ln3`$.
+**Understanding target.** Contrast refresh at unchanged completion time with advancing across a fresh failure. Trace the five-edge example, explain the exposure ratio $`9/11`$, and account for all queueing when many packets travel together. Explain how a fixed visibility margin and a fixed frame deadline supply a positive rate after endpoint recurrence and hashing.
 
 **Dependencies and story role.** Integrates [M11](#m11) and [M25](#m25)–[M27](#m27). It proves the linear-lifetime comparison at matched source bandwidth.
 
-**Conceptual connection.** The needed purification occurs at the ideal endpoints, within the model. The restricted converse isolates acquisition policy. Compare its larger coefficient with the all-policy coefficient in [M25](#m25).
+**Conceptual connection.** The stored segment saves waiting if it spans enough edges. The exposure improvement only becomes a rate improvement when packets can share the source clock. Compare the construction to the sublinear turn cap of [M25](#m25).
 
-**Source pointers.** [Refresh rate and restricted converse](../science/linear_refresh.md). Distillation costs: [two-way LOCC coefficient](../science/achievability.md#a-sufficient-linear-lifetime-coefficient-using-two-way-locc). Coefficient comparison: [finite bounds, §5](../science/finite_bounds.md#5-exponential-suppression-for-small-linear-coefficients). Imported recurrence and hashing: [BDSW96](../references/RELATED_WORK.md#bdsw96).
+**Source pointers.** Follow [refresh](../science/linear_refresh.md), the [worked crossing](TUTORIAL.md#crossing-a-fresh-failure), the [group service proof](../science/turns.md#using-a-segment-from-the-preceding-slot), [overlapping packets](../science/turns.md#moving-many-packets-at-once) and [endpoint distillation](../science/achievability.md#a-sufficient-linear-lifetime-coefficient-using-two-way-locc).
 
 <a id="m29"></a>
 ### M29. The noise channel changes the rate exponent
@@ -399,13 +399,13 @@ The single educational anchor is **Mark M. Wilde, *From Classical to Quantum Sha
 
 **Central question.** What has the project resolved, and which changes of resources or regimes require a different conclusion?
 
-**Understanding target.** Connect the architecture, causal invariant, genealogy, profile envelope and endpoint budget to the two-slot schedule. Identify the sharp depolarizing scheduling gain, the rate separation from first-success full resets and the open unrestricted transition. Explain why generation bandwidth, intermediate quantum operations, endpoint quantum feedback and noise correlations affect the result.
+**Understanding target.** Connect the architecture, causal invariant, genealogy, profile envelope and endpoint budget to the two-slot schedule. Identify the sharp depolarizing scheduling gain, the rate comparisons with first-success resets and with few turns, and the open unrestricted transition. Explain why generation bandwidth, intermediate quantum operations, endpoint quantum feedback and noise correlations affect the result.
 
 **Dependencies and story role.** Integrates [M13](#m13), [M22](#m22)–[M25](#m25) and [M28](#m28)–[M29](#m29). This is the global synthesis of Phase II and of the map.
 
 **Conceptual connection.** The result is an architecture theorem with a precisely charged source clock. Its physical meaning depends on fixed generation probability and bandwidth, the memory channel and the permitted quantum interface; it is not a capacity theorem for every repeater architecture.
 
-**Source pointers.** Canonical synthesis: [sharp scheduling law](../science/scheduling.md) and [interpretation](../science/interpretation.md), especially [bandwidth](../science/interpretation.md#buffer-capacity-and-source-bandwidth), [the linear-lifetime comparison](../science/interpretation.md#what-refresh-changes-at-linear-lifetime) and [physical units and scope](../science/interpretation.md#physical-units-and-model-boundary). Attribution: [what the comparison establishes](../references/RELATED_WORK.md#what-the-comparison-establishes). Authoritative assumptions: [model](../science/model.md).
+**Source pointers.** Canonical synthesis: [sharp scheduling law](../science/scheduling.md) and [interpretation](../science/interpretation.md), especially [bandwidth](../science/interpretation.md#buffer-capacity-and-source-bandwidth), [refresh](../science/interpretation.md#what-refresh-changes-at-linear-lifetime), [directional turns](../science/turns.md) and [physical units and scope](../science/interpretation.md#physical-units-and-model-boundary). Attribution: [what the comparison establishes](../references/RELATED_WORK.md#what-the-comparison-establishes). Authoritative assumptions: [model](../science/model.md).
 
 ## Continuing through the scientific sources
 

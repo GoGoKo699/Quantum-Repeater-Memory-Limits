@@ -222,11 +222,34 @@ For $`\tau=\kappa n`$ and $`\kappa\gt\mu_p/\ln3`$, Jensen's inequality supplies 
 
 Take first-success times $`(1,3,1)`$ on three edges. Both swaps are scheduled for slot 3. Each outer edge has an intact pair after slot 1. Try to refresh each of those pairs in spare ports in slots 2 and 3. Keep an incumbent if a trial fails and replace it if the trial succeeds. Apply the slot-3 replacements before the two swaps. If both outer attempts succeed in slot 3, the kept birth profile is $`(3,3,3)`$ and exposure drops from four units to zero. The raw pair still arrives in slot 3, and the four refresh attempts are charged.
 
-The same calculation for geometric clocks gives a strictly smaller exposure per edge across long chains. At $`p=1/2`$, the refreshed construction achieves an inverse-logarithmic rate above $`\kappa\approx1.015505`$, while all first-success full-reset policies are exponentially suppressed below $`\kappa\approx1.213652`$. The [unrestricted exponential bound](../science/finite_bounds.md#5-exponential-suppression-for-small-linear-coefficients) extends up to about $`0.194817`$. See [M25](MILESTONES.md#m25), [M28](MILESTONES.md#m28) and the [refresh proof](../science/linear_refresh.md) for the three bounds.
+The same calculation for geometric clocks gives a strictly smaller exposure per edge across long chains. At $`p=1/2`$, refresh achieves an inverse-logarithmic rate above $`\kappa\approx1.015505`$, while every first-success full-reset policy is exponentially suppressed below $`\kappa\approx1.213652`$. See [M28](MILESTONES.md#m28) and the [refresh proof](../science/linear_refresh.md).
+
+### Crossing a fresh failure
+
+Suppose a link from the left terminal reaches a group of five edges at slot 5. A mark in the table means an elementary success.
+
+| Slot | Edge 1 | Edge 2 | Edge 3 | Edge 4 | Edge 5 |
+| --- | --- | --- | --- | --- | --- |
+| 4 | Miss | Hit | Hit | Hit | Miss |
+| 5 | Hit | Hit | Miss | Miss | Hit |
+
+In slot 4, join edges 2 through 4 immediately. Their two outer qubits survive into slot 5. In slot 5 the fresh prefix ends at edge 2. The stored segment covers the first fresh failure and reaches one edge farther, satisfying the rule for $`d=2`$. Its left qubit is at the station between edges 1 and 2. Use fresh edge 1, the entire old segment, then fresh edge 5. Discard the fresh pair on edge 2. Trying to keep it would require splitting the already joined segment.
+
+The source times are $`(5,4,4,4,5)`$. Both stored ends aged by one slot. The total exposure from this group is two. In spatial order, the times decrease once, stay flat and increase once. That makes **one turn**. The older segment let the packet cross both failures without another slot of waiting. Whether this helps on average requires a calculation over all flags.
+
+For $`p=1/2`$ the mean fresh prefix length is one. A nonempty prefix followed by at least two old successes at the first fresh failure has probability $`1/8`$. In that case the extra length from the failure onward averages three edges. A crossing costs two storage intervals and a wait costs one. Away from the terminal boundary the mean advance and mean exposure per decision are therefore
+
+```math
+1+\frac{3}{8}=\frac{11}{8},
+\qquad
+2\cdot\frac18+1\cdot\frac78=\frac98.
+```
+
+Their ratio is $`9/11`$ units of exposure per edge. This ratio by itself describes the progress of a single packet. For a throughput claim, [the construction](../science/turns.md#moving-many-packets-at-once) sends a number of packets proportional to the number of groups, charges all queueing, and makes the fraction of aborted frames small. At $`\kappa=0.8`$, the available exposure per edge tends to $`0.8\ln3`$, strictly between $`9/11`$ and one. The [few-turn converse](../science/turns.md#few-turns-constrain-the-available-histories) shows why restricting the number of turns to a sublinear function loses this opportunity.
 
 ## 8. Finite bounds and the role of the noise channel
 
-Charging each arrival its actual $`E_F`$ places the ten-edge example $`p=1/2,\tau=1`$ between $`0.0009765625`$ and approximately $`0.0011180486`$ ebits per slot; [M23](MILESTONES.md#m23) explains that refinement.
+Charging each arrival its actual $`E_F`$ places the ten-edge example $`p=1/2,\tau=1`$ between $`0.0009765625`$ and approximately $`0.0011180486`$ ebits per slot. For the minimum-variation profile, jumping one slot means an attempt at the preceding time failed. This halves the excess above the synchronized rate and lowers the upper estimate to about $`0.00104730556`$. Follow [M23](MILESTONES.md#m23) and [M25](MILESTONES.md#m25) for the two steps.
 
 For pure phase noise, positive hashing yield survives at every positive visibility. The [noise comparison](../science/noise_comparison.md) proves zero leading chain-length exponent for every diverging lifetime, including sublinear ones. That rate can still be tiny and require large coding blocks.
 

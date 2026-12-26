@@ -31,6 +31,12 @@ The connection between memory lifetime and distance scalability is established p
 
 The present obstruction remains after classical propagation time and local processing time are set to zero. It arises from the sum of interior storage exposures, with one generation attempt per elementary edge per slot. The different noise, scheduling, throughput and resource conventions are essential to the comparison.
 
+### Sequential service and time multiplexing
+
+Guedes de Andrade and coauthors study [sequential swaps](https://arxiv.org/html/2405.18252v1) in sections IV–V. Their one-shot analysis uses geometric link times. For continuous requests they consider tandem queues with Poisson arrivals and exponential service plus fixed delays, and evaluate average fidelity and key rates. The geometric waiting law and the idea of serving successive requests at each hop are established ingredients. [Dhara and coauthors](https://arxiv.org/abs/2105.01002) study time multiplexing with probabilistic swaps and the rate as a function of physical distance.
+
+The [turn comparison](../science/turns.md) keeps success probability and per-slot attempt bandwidth fixed, allows deterministic Bell swaps, and measures distilled ebits under independent storage depolarization. Its converse counts all successful profiles with few reversals, irrespective of how the scheduler selected them. The attaining protocol can take an entire pre-swapped segment from the previous slot. The time bound controls a finite batch by all directed paths through the service times. Waiting times of successive packets can be dependent.
+
 ## Adaptive policies and network bounds
 
 <a id="inesta23"></a>
@@ -93,6 +99,8 @@ The bilateral isotropic twirl preserves the target singlet fraction and is an LO
 ## What the comparison establishes
 
 The prior works supply the noise bookkeeping, practical scheduling motivations and standard distillation machinery. The adaptive source-profile envelope and the endpoint entanglement budget give an upper rate bound. The two-slot construction attains its first log-rate correction for sublinear memory lifetimes. At linear lifetime the refresh construction gives an inverse-logarithmic rate in a range where first-success full resets are exponentially suppressed.
+
+With overlapping deliveries, the rate can stay positive where every sublinear cap on changes of direction in the source times forces exponential suppression. The unrestricted critical lifetime is still unknown.
 
 The result is an architecture theorem. It makes no unrestricted quantum-network capacity claim and does not compare all hardware resources through a single scalar coherence time. The [interpretation](../science/interpretation.md) explains how bandwidth, intermediate quantum processing and source timing enter that boundary.
 

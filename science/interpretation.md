@@ -26,7 +26,7 @@ fixes the leading exponential dependence. The [sharp scheduling law](scheduling.
 
 Retaining a first-slot run in each oriented block creates one adjustable exposure location per block. Alternating the orientation makes the boundary between blocks age-free. In a first-success reset cycle, an isolated late interior edge creates two age differences. The matching upper bound for that class shows that even more general first-success time profiles use only half as many freely placeable interior excursions at leading order.
 
-Two finite statements make the result more concrete. When $`\tau\le1/\ln3`$ slots, the optimal rate is exactly $`p^n`$. At $`n=10`$, $`p=1/2`$ and $`\tau=1`$ slot, the entanglement-weighted converse places the optimum between $`0.0009765625`$ and approximately $`0.0011180486`$ ebits per slot. The derivations and numerical conventions are in [finite bounds](finite_bounds.md).
+Two finite statements make the result more concrete. When $`\tau\le1/\ln3`$ slots, the optimal rate is exactly $`p^n`$. At $`n=10`$, $`p=1/2`$ and $`\tau=1`$ slot, the entanglement-weighted converse places the optimum between $`0.0009765625`$ and approximately $`0.0011180486`$ ebits per slot. The [minimum-variation bound](turns.md#a-stronger-bound-for-every-schedule) further reduces that upper estimate to about $`0.00104730556`$. See [finite bounds](finite_bounds.md) for the baseline calculation.
 
 ## Buffer capacity and source bandwidth
 
@@ -52,7 +52,13 @@ Under pure dephasing, the output instead occupies two Bell states and has a posi
 
 For $`\tau_n/n\to\kappa`$, the finite-volume entropy bound proves exponential suppression for small coefficients. At larger coefficients, [spare-port refresh](linear_refresh.md) lowers the mean exposure per edge while preserving every first-success swap time. Each refresh attempt uses an edge that would otherwise sit idle. Even a failed refresh preserves readiness because the previous pair waits in its own port.
 
-At $`p=1/2`$, refresh lowers the sufficient coefficient for an inverse-logarithmic distilled rate from approximately $`1.213652`$ to $`1.015505`$. Every first-success full-reset policy remains exponentially suppressed below $`1.213652\ldots`$, even when it aborts based on the current state of the chain. This separates the two acquisition strategies. The unrestricted exponential bound applies below $`0.194817\ldots`$, and the unrestricted transition remains open.
+At $`p=1/2`$, refresh lowers the sufficient coefficient for an inverse-logarithmic distilled rate from approximately $`1.213652`$ to $`1.015505`$. Every first-success full-reset policy remains exponentially suppressed below $`1.213652\ldots`$, even when it aborts based on the current state of the chain. This separates the two acquisition strategies. Both schedules begin each cycle with an empty chain.
+
+## Why pay for two stored ends?
+
+In a long chain a single packet can take many slots to reach the right terminal. Fresh successes let it advance until an edge fails. A segment from the preceding slot can sometimes span that failure and several more edges. It brings two units of storage exposure, regardless of its length. A packet that alternates between fresh runs and older segments can therefore save enough waiting to offset the stored ends.
+
+The [turn theorem](turns.md) makes this mechanism testable. With $`p=1/2`$ and $`\tau_n=0.8n`$, a positive constant rate is possible by moving many packets through different groups simultaneously. Enforcing a sublinear bound on changes of direction in each pair's source times makes the rate exponentially small. Enlarging the allowed buffer space alone cannot remove that restriction. The construction uses linear buffer space per station as a sufficient allocation. It leaves the smallest necessary buffer capacity and the unrestricted lifetime threshold open.
 
 ## Physical units and model boundary
 

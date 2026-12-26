@@ -21,10 +21,13 @@ The revision must exist in the local Git database and be published on GitHub. Us
 
 The generic collector and mathematical-text checker are copied unchanged from the same tested verification-tool release, 0.13.0. Their SHA256 values are:
 
-| File | SHA256 |
-| --- | --- |
-| `capture_hosted_math.cjs` | `49182eaf354e86f685a4976814d672de5d7329a2d9e42f62a5227e2bc07c2d18` |
-| `check_rendered_math.py` | `edbc2d72af94e96b78166d74b66fcea150134f2f3ebaaea121e9057768e1dbfe` |
+**capture_hosted_math.cjs**
+
+`49182eaf354e86f685a4976814d672de5d7329a2d9e42f62a5227e2bc07c2d18`
+
+**check_rendered_math.py**
+
+`edbc2d72af94e96b78166d74b66fcea150134f2f3ebaaea121e9057768e1dbfe`
 
 The CI artifact contains `hosted-report.json` and the files it identifies. It is a temporary diagnostic artifact, subject to its stated retention period. A report certifies only the recorded commit, page scope and observation time; later source or hosting changes require a new capture.
 
